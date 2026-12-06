@@ -1,12 +1,8 @@
+import { ApiTags } from '@nestjs/swagger';
 import { Body, Controller, Delete, Get, HttpCode, Param, ParseUUIDPipe, Post, Query } from '@nestjs/common';
 import { CurrentUser, decodeCursor, notFound, page, PaginationQuery, type AuthUser } from '@triply/common';
-import { IsInt, IsOptional, IsString, Max, MaxLength, Min } from 'class-validator';
 import { PrismaService } from '../prisma/prisma.service.js';
-
-export class CreateReviewDto {
-  @IsInt() @Min(1) @Max(5) rating: number;
-  @IsOptional() @IsString() @MaxLength(5000) comment?: string;
-}
+import { CreateReviewDto } from './reviews.dto.js';
 
 const out = (r: { id: string; userId: string; rating: number; comment: string | null; createdAt: Date }) => ({
   id: r.id,
@@ -16,6 +12,7 @@ const out = (r: { id: string; userId: string; rating: number; comment: string | 
   createdAt: r.createdAt,
 });
 
+@ApiTags('reviews')
 @Controller()
 export class ReviewsController {
   constructor(private readonly prisma: PrismaService) {}

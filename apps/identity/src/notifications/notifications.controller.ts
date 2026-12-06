@@ -1,8 +1,9 @@
+import { ApiTags } from '@nestjs/swagger';
 import { Controller, Get, Param, ParseUUIDPipe, Patch, Query } from '@nestjs/common';
 import { CurrentUser, decodeCursor, notFound, page, PaginationQuery, type AuthUser } from '@triply/common';
 import { PrismaService } from '../prisma/prisma.service.js';
 
-/** Notifications (Bonus). Seule la lecture est exposée : l'envoi est un job. */
+@ApiTags('notifications')
 @Controller('notifications')
 export class NotificationsController {
   constructor(private readonly prisma: PrismaService) {}

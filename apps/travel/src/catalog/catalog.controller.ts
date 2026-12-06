@@ -1,8 +1,10 @@
+import { ApiTags } from '@nestjs/swagger';
 import { Controller, Get, Param, ParseUUIDPipe, Query } from '@nestjs/common';
 import { CurrentUser, type AuthUser } from '@triply/common';
 import { ActivitiesQuery, DestinationsQuery } from './catalog.dto.js';
 import { CatalogService } from './catalog.service.js';
 
+@ApiTags('catalog')
 @Controller()
 export class CatalogController {
   constructor(private readonly catalog: CatalogService) {}

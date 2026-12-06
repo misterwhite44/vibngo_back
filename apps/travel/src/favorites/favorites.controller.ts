@@ -1,21 +1,8 @@
+import { ApiTags } from '@nestjs/swagger';
 import { Body, Controller, Delete, Get, HttpCode, Param, ParseUUIDPipe, Post, Query } from '@nestjs/common';
-import { CurrentUser, decodeCursor, notFound, page, PaginationQuery, unprocessable, type AuthUser } from '@triply/common';
-import { IsIn, IsOptional, IsUUID } from 'class-validator';
+import { CurrentUser, decodeCursor, notFound, page, unprocessable, type AuthUser } from '@triply/common';
 import { PrismaService } from '../prisma/prisma.service.js';
-
-const TARGET_TYPES = ['destination', 'activity', 'city'] as const;
-const STATUSES = ['favorite', 'considered'] as const;
-
-export class CreateFavoriteDto {
-  @IsIn(TARGET_TYPES) targetType: (typeof TARGET_TYPES)[number];
-  @IsUUID() targetId: string;
-  @IsOptional() @IsIn(STATUSES) status?: (typeof STATUSES)[number];
-}
-
-export class FavoritesQuery extends PaginationQuery {
-  @IsOptional() @IsIn(TARGET_TYPES) targetType?: (typeof TARGET_TYPES)[number];
-  @IsOptional() @IsIn(STATUSES) status?: (typeof STATUSES)[number];
-}
+import { CreateFavoriteDto, FavoritesQuery } from './favorites.dto.js';
 
 const out = (f: { id: string; targetType: string; targetId: string; status: string; createdAt: Date }) => ({
   id: f.id,
@@ -25,6 +12,7 @@ const out = (f: { id: string; targetType: string; targetId: string; status: stri
   createdAt: f.createdAt,
 });
 
+@ApiTags('favorites')
 @Controller('favorites')
 export class FavoritesController {
   constructor(private readonly prisma: PrismaService) {}

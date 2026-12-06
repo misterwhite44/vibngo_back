@@ -7,4 +7,5 @@ export * from './pagination.js';
 export * from './problem.js';
 export * from './problem.filter.js';
 export * from './redis.js';
+export * from './swagger.js';
 export * from './validation.js';

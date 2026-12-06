@@ -2,6 +2,7 @@ import { Logger, type INestApplication, type Type } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import { correlationId } from './correlation.js';
 import { ProblemDetailsFilter } from './problem.filter.js';
+import { setupSwagger } from './swagger.js';
 import { createValidationPipe } from './validation.js';
 
 /** Préfixe, validation, erreurs et corrélation : identiques dans tous les microservices. */
@@ -14,11 +15,18 @@ export function configureApp(app: INestApplication): INestApplication {
   return app;
 }
 
-export async function bootstrapService(module: Type<unknown>, name: string, defaultPort: number) {
+export async function bootstrapService(
+  module: Type<unknown>,
+  name: string,
+  defaultPort: number,
+  description = '',
+) {
   const app = configureApp(await NestFactory.create(module));
+  // Désactivable en prod : SWAGGER_ENABLED=false
+  if (process.env.SWAGGER_ENABLED !== 'false') setupSwagger(app, name, description);
   const port = Number(process.env.PORT ?? defaultPort);
   await app.listen(port);
-  new Logger(name).log(`écoute sur http://localhost:${port}/api/v1`);
+  new Logger(name).log(`écoute sur http://localhost:${port}/api/v1 — doc : http://localhost:${port}/api/docs`);
   return app;
 }
 

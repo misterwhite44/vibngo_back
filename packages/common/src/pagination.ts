@@ -1,9 +1,11 @@
+import { ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import { IsInt, IsOptional, IsString, Max, MaxLength, Min } from 'class-validator';
 import { unprocessable } from './problem.js';
 
 /** `?limit=` (défaut 20, max 100) et `?cursor=` (conventions.md). */
 export class PaginationQuery {
+  @ApiPropertyOptional({ minimum: 1, maximum: 100, default: 20, description: 'Taille de la page' })
   @IsOptional()
   @Type(() => Number)
   @IsInt()
@@ -11,6 +13,7 @@ export class PaginationQuery {
   @Max(100)
   limit: number = 20;
 
+  @ApiPropertyOptional({ description: 'Valeur de `nextCursor` renvoyée par la page précédente' })
   @IsOptional()
   @IsString()
   @MaxLength(512)

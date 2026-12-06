@@ -1,8 +1,10 @@
+import { ApiTags } from '@nestjs/swagger';
 import { Body, Controller, Delete, Get, HttpCode, Patch, Post } from '@nestjs/common';
 import { CurrentUser, type AuthUser } from '@triply/common';
 import { SubmitQuestionnaireDto, UpdateMeDto, UpdateSettingsDto } from './users.dto.js';
 import { UsersService } from './users.service.js';
 
+@ApiTags('users')
 @Controller('users/me')
 export class UsersController {
   constructor(private readonly users: UsersService) {}

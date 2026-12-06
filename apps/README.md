@@ -29,6 +29,19 @@ npm run start:identity      # http://localhost:3001/api/v1
 npm run start:travel        # http://localhost:3002/api/v1 (autre terminal)
 ```
 
+Documentation Swagger (OpenAPI), une par service :
+
+| Service | Swagger UI | Spec JSON |
+|---|---|---|
+| Identity | http://localhost:3001/api/docs | http://localhost:3001/api/docs-json |
+| Travel | http://localhost:3002/api/docs | http://localhost:3002/api/docs-json |
+
+Pour appeler une route protégée depuis Swagger : `POST /api/v1/auth/login` sur Identity, copier
+`accessToken`, bouton **Authorize** (champ *bearer*). Les routes `internal` utilisent le champ
+*service-token* (`INTERNAL_SERVICE_TOKEN` du `.env`). `SWAGGER_ENABLED=false` désactive la page.
+Les corps et paramètres sont générés depuis les DTO ; les réponses sont décrites dans
+[`doc/api/postgres/schemas.md`](../doc/api/postgres/schemas.md).
+
 Chaque service lit le `.env` de la racine. Après un `git pull` qui touche un `schema.prisma` :
 `npm run generate`.
 

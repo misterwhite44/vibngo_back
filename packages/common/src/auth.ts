@@ -1,4 +1,5 @@
 import {
+  applyDecorators,
   CanActivate,
   createParamDecorator,
   ExecutionContext,
@@ -11,6 +12,7 @@ import type { Request } from 'express';
 import { Redis } from 'ioredis';
 import { timingSafeEqual } from 'node:crypto';
 import { InjectRedisCore } from './redis.js';
+import { ApiInternal } from './swagger.js';
 import { forbidden, unauthorized, unavailable } from './problem.js';
 
 /** Contenu du jeton d'accès émis par Identity. */
@@ -43,7 +45,7 @@ const IS_INTERNAL = 'triply:isInternal';
 /** Route sans jeton utilisateur (register, login, refresh). */
 export const Public = () => SetMetadata(IS_PUBLIC, true);
 /** Route `/internal/...` : jeton de service, jamais exposée par la gateway. */
-export const Internal = () => SetMetadata(IS_INTERNAL, true);
+export const Internal = () => applyDecorators(SetMetadata(IS_INTERNAL, true), ApiInternal());
 
 export const CurrentUser = createParamDecorator((_: unknown, ctx: ExecutionContext): AuthUser => {
   const req = ctx.switchToHttp().getRequest<Request & { user?: AuthUser }>();

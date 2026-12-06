@@ -1,8 +1,10 @@
+import { ApiTags } from '@nestjs/swagger';
 import { Body, Controller, Delete, Get, HttpCode, Param, ParseUUIDPipe, Patch, Post, Query } from '@nestjs/common';
 import { CurrentUser, type AuthUser } from '@triply/common';
 import { CreateBookingDto, TripsQuery, UpdateStepDto, UpdateTripDto } from './trips.dto.js';
 import { TripsService } from './trips.service.js';
 
+@ApiTags('trips')
 @Controller('trips')
 export class TripsController {
   constructor(private readonly trips: TripsService) {}

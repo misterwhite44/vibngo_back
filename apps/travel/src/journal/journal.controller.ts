@@ -1,3 +1,4 @@
+import { ApiTags } from '@nestjs/swagger';
 import { Body, Controller, Get, HttpCode, Param, ParseUUIDPipe, Post, Res } from '@nestjs/common';
 import { CurrentUser, notFound, unprocessable, type AuthUser } from '@triply/common';
 import type { Response } from 'express';
@@ -28,7 +29,7 @@ const entryOut = (e: EntryRow) => ({
   photos: e.photos.map((p) => p.url),
 });
 
-/** Carnet de voyage (Travel_history) : lisible et modifiable par tous les voyageurs. */
+@ApiTags('journal')
 @Controller('trips/:id/journal')
 export class JournalController {
   constructor(
