@@ -1,8 +1,8 @@
 # Triply — Back
 
 Backend de Triply, planificateur de voyage intelligent. Ce dépôt est actuellement au
-stade conception/architecture (liste des services, schéma, flux) — le code applicatif
-(NestJS) reste à démarrer.
+stade conception/architecture (liste des services, schéma, flux). Les deux microservices
+adossés à PostgreSQL (Identity et Travel, NestJS) sont dans [`apps/`](apps/README.md).
 
 ## Où trouver quoi
 

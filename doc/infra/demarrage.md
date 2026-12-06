@@ -178,10 +178,16 @@ Règles pour la prod :
 | `Cannot connect to the Docker daemon` / `error during connect` | Docker Desktop n'est pas lancé | Le démarrer, attendre « Engine running » |
 | `port is already allocated` / `address already in use` | Un autre programme utilise le port (souvent un MongoDB ou PostgreSQL installé sur la machine) | Dans `.env`, changer `MONGO_PORT` (ex. `27018`), `PG_PORT`, etc., et le port dans les URLs du même fichier, puis `docker compose up -d` |
 | `identity-migrate` en `Exited (1)`, erreur `role "triply_identity" does not exist` ou `\r` dans les logs | Scripts récupérés avec des fins de ligne Windows | `git config --global core.autocrlf input`, puis `git rm --cached -r . -q` et `git reset --hard`, puis `docker compose down -v` et `up -d` (attention : `reset --hard` efface les modifications non commitées) |
+| `travel-migrate` en `Exited (1)`, `permission denied to create extension "pg_trgm"` | Volume PostgreSQL créé avant l'ajout de `pg_trgm` dans `bootstrap.sql` | `docker compose down -v` puis `up -d` (données de dev perdues) |
 | `postgres` redémarre en boucle, message sur `pg_upgrade` ou `/var/lib/postgresql` | Volume créé avec une ancienne version de PostgreSQL | `docker compose down -v` puis `up -d` (données de dev perdues) |
 | `npm error` dans `*-migrate` | Pas d'accès à Internet pour télécharger Prisma | Vérifier la connexion (proxy d'école ?), relancer `docker compose run --rm travel-migrate` |
 | Prod : `mongo-init` ou `check` bloque puis `timed out` | Ton adresse IP n'est pas autorisée sur Atlas | Demander l'ajout de ton IP dans Atlas, *Network Access* |
 | Prod : première requête lente | Neon met la base en veille après 5 min d'inactivité | Normal, la suivante est rapide |
+
+## 9. Lancer l'API (microservices NestJS)
+
+Une fois les bases démarrées : [`apps/README.md`](../../apps/README.md) (installation, seed,
+lancement d'Identity et de Travel, tests).
 
 ## Pour aller plus loin
 
