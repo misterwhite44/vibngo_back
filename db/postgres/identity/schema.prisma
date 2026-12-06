@@ -5,9 +5,13 @@
 // ils sont écrits à la main à la fin de migrations/*_init/migration.sql.
 // Toute colonne ajoutée ici se reporte dans le MLD, et inversement.
 
+// Client typé généré dans le microservice qui l'utilise (apps/identity), jamais commité :
+//   npm run prisma:generate -w @triply/identity
 generator client {
-  provider = "prisma-client"
-  output   = "./generated"
+  provider            = "prisma-client"
+  output              = "../../../apps/identity/src/generated/prisma"
+  moduleFormat        = "esm"
+  importFileExtension = "js"
 }
 
 datasource db {

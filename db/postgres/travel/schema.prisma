@@ -6,9 +6,13 @@
 // Les identifiants d'un autre microservice (user_id, traveler_type_code) sont des
 // colonnes nues : jamais de relation Prisma, jamais de clé étrangère.
 
+// Client typé généré dans le microservice qui l'utilise (apps/travel), jamais commité :
+//   npm run prisma:generate -w @triply/travel
 generator client {
-  provider = "prisma-client"
-  output   = "./generated"
+  provider            = "prisma-client"
+  output              = "../../../apps/travel/src/generated/prisma"
+  moduleFormat        = "esm"
+  importFileExtension = "js"
 }
 
 datasource db {
@@ -175,7 +179,7 @@ model Trip {
   transportMode     String?   @map("transport_mode")
   originCityId      String?   @map("origin_city_id") @db.Uuid
   destinationCityId String    @map("destination_city_id") @db.Uuid
-  /// Clé Redis de la proposition validée (traçabilité)
+  /// Clé Redis de la proposition validée (traçabilité). UNIQUE si renseignée : index partiel en SQL
   proposalId        String?   @map("proposal_id")
   createdAt         DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
   updatedAt         DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)

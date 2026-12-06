@@ -8,4 +8,9 @@
 
 # Prisma (db/postgres)
 node_modules/
-db/postgres/*/generated/
+apps/*/src/generated/
+
+# Build des microservices
+apps/*/dist/
+packages/*/dist/
+*.tsbuildinfo

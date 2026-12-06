@@ -573,7 +573,7 @@ l'appelant, obtenu par un appel à Identity.
 | `transport_mode` | `text` | `NULL`, `CHECK (transport_mode IN ('plane','train','car','bus','boat','bike','walk'))` |
 | `origin_city_id` | `uuid` | `NULL`, **FK** → `cities(id)` `ON DELETE RESTRICT` |
 | `destination_city_id` | `uuid` | `NOT NULL`, **FK** → `cities(id)` `ON DELETE RESTRICT` |
-| `proposal_id` | `text` | `NULL` — clé Redis de la proposition validée (traçabilité) |
+| `proposal_id` | `text` | `NULL`, `UNIQUE` (index partiel, si renseigné) — clé Redis de la proposition validée (traçabilité, idempotence) |
 | `created_at` | `timestamptz` | `NOT NULL DEFAULT now()` |
 | `updated_at` | `timestamptz` | `NOT NULL DEFAULT now()` |
 
@@ -583,6 +583,7 @@ ALTER TABLE travel.trips
 
 CREATE INDEX trips_user_status_idx ON travel.trips (user_id, status);
 CREATE INDEX trips_user_start_idx  ON travel.trips (user_id, start_date DESC);
+CREATE UNIQUE INDEX trips_proposal_key ON travel.trips (proposal_id) WHERE proposal_id IS NOT NULL;
 ```
 
 `GET /trips` filtre sur `(user_id, status)`, `GET /trips/history` sur les statuts
@@ -591,7 +592,10 @@ CREATE INDEX trips_user_start_idx  ON travel.trips (user_id, start_date DESC);
 
 `proposal_id` garde le lien avec la proposition Redis qui a produit le voyage : utile pour
 comprendre, après coup, ce que le LLM avait proposé. Pas de clé étrangère, Redis n'en a
-pas, et la clé expire.
+pas, et la clé expire. Il est aussi **unique** (index partiel `trips_proposal_key`,
+migration `20261206140000_trips_proposal_unique`) : confirmer deux fois la même proposition,
+même en parallèle, ne crée qu'un voyage — c'est la clé d'idempotence de la confirmation
+(`doc/api/redis/schemas.md`).
 
 #### `travel.trip_travelers`
 
